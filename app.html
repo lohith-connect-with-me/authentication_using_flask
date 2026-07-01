@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Machine Workshop Enquiry</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background-color: #1a1a2e;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .form-container {
+            background-color: #16213e;
+            padding: 40px;
+            border-radius: 12px;
+            width: 420px;
+            border: 1px solid #e94560;
+            box-shadow: 0 8px 32px rgba(233,69,96,0.2);
+        }
+
+        h2 {
+            color: #e94560;
+            text-align: center;
+            margin-bottom: 6px;
+            font-size: 22px;
+            letter-spacing: 1px;
+        }
+
+        p.subtitle {
+            color: #aaa;
+            text-align: center;
+            font-size: 13px;
+            margin-bottom: 28px;
+        }
+
+        label {
+            color: #ccc;
+            font-size: 13px;
+            display: block;
+            margin-bottom: 6px;
+            margin-top: 16px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 10px 14px;
+            background: #0f3460;
+            border: 1px solid #e94560;
+            border-radius: 6px;
+            color: #fff;
+            font-size: 14px;
+            outline: none;
+        }
+
+        textarea {
+            resize: vertical;
+            height: 90px;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 20px;
+            margin-top: 6px;
+        }
+
+        .radio-group label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 0;
+            color: #ccc;
+            cursor: pointer;
+        }
+
+        input[type="radio"] {
+            accent-color: #e94560;
+        }
+
+        input[type="submit"] {
+            margin-top: 28px;
+            width: 100%;
+            padding: 12px;
+            background-color: #e94560;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            letter-spacing: 1px;
+            transition: background 0.3s;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #c73652;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h2>⚙️ Machine Workshop</h2>
+        <p class="subtitle">Fill in your enquiry details below</p>
+
+        <form method="post">
+            <label>Full Name</label>
+            <input type="text" name="username" placeholder="Enter your name" required>
+
+            <label>Phone Number</label>
+            <input type="tel" name="phone" placeholder="+91 XXXXX XXXXX" required>
+
+            <label>Email Address</label>
+            <input type="email" name="email" placeholder="you@email.com">
+
+            <label>Service Required</label>
+            <select name="service">
+                <option value="CNC Machining">CNC Machining</option>
+                <option value="Welding">Welding</option>
+                <option value="Lathe Work">Lathe Work</option>
+                <option value="Fabrication">Fabrication</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <label>Message / Details</label>
+            <textarea name="message" placeholder="Describe your requirement..."></textarea>
+
+            <input type="submit" value="Submit Enquiry">
+        </form>
+        {% if success%}
+        <p style="color: green; font-weight:bold ;">{{success}}</p>
+        {% endif %}
+
+        {%if error%}
+    <p style="color: #c73652; font-weight: bold;">⚠️ {{error}}</p>
+    {% endif %}
+    </div>
+</body>
+</html>
